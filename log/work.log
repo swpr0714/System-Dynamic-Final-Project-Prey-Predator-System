@@ -30,3 +30,18 @@
 - MATLAB R2025b 執行完整主程式成功（exit code 0），並已檢視合併圖片 `image/3_4_Model_V_Phase_Portrait.png`。
 - 詳細工作紀錄：`log/4_2_Model_V_Combined_Phase_Portraits.md`；執行紀錄：`asset/4_2_Combined_Phase_Portrait_MATLAB_Run.log`。
 
+# 2026-12-12｜新增五組初始條件相軌跡
+
+- 在三個 Phase Portrait 子圖新增五組完整四維模擬，使用紅色虛線與綠色空心起點，保留原始藍線及紅色平衡點。
+- 依使用者後續確認，保留向量場區塊的註解，僅顯示多組軌跡；調整標題與 hold 設定。
+- 更新 `src/main.m` 的呼叫，工作區新增 `Xextra` 與 `x0extra`。
+- MATLAB R2025b 執行成功（exit code 0），五組各 6001 筆，皆 finite、無負動物數，初值誤差為 0。
+- 已檢視更新後 `image/3_4_Model_V_Phase_Portrait.png`。
+- 詳細工作紀錄：`log/4_3_Model_V_Multiple_Initial_Conditions.md`；執行紀錄：`asset/4_3_Multiple_Initial_Conditions_MATLAB_Run.log`。
+
+# 2026-12-12｜正共存參數分析圖建議
+
+- 檢視目前模型、參數、Jacobian 及既有圖形，建議補充線性與非線性比較、相對平衡偏差、收支流量、地表占比與降雨小擾動響應等分析。
+- 說明局部線性化、固定降雨與參數掃描的適用範圍；未修改 MATLAB 程式或執行新的模擬。
+- 詳細工作紀錄：`log/4_4_Model_V_Analysis_Plot_Recommendations.md`。
+

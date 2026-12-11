@@ -33,8 +33,8 @@ x0 = [2000; 10000; 2; 0.30]; solve_time = (0:6000);
 % 繪製正共存時間模擬
 % model_v_plot_time_response_saturation(t, X, p, xStar); 
 
-% 繪製二維與三維相軌跡，標示初始點與共存平衡點
-model_v_plot_phase_portrait(X, xStar);
+% 繪製相軌跡，另加入五組初值的完整四維模擬（向量場保留註解）
+[Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xStar);
 
 %%
 close all;

@@ -1,0 +1,26 @@
+共存平衡點 [xs; xu; y; m]：
+   1.0e+03 *
+
+    1.6667
+    3.8958
+    0.0045
+    0.0005
+
+Jacobian 特徵值（日^-1）：
+  -0.3130 + 0.0000i
+  -0.0009 + 0.0025i
+  -0.0009 - 0.0025i
+  -0.5000 + 0.0000i
+
+{Unrecognized function or variable 'u'.
+
+Error in model_v_plot_phase_portrait (line 40)
+        tipU = u+arrowU; tipV = v+arrowV;
+               ^
+Error in main (line 37)
+[Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xStar);
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
