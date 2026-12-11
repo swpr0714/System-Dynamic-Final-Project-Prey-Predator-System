@@ -23,13 +23,15 @@ p.R0 = 5;             % 固定降雨強度（mm/日）
 rainfall = @(t) p.R0; % 外部降雨輸入；本次使用固定降雨
 
 %%
+% 計算模型
+x0 = [2000; 10000; 2; 0.30]; solve_time = (0:6000);
+[t, X] = model_v_solve_ODE(solve_time, x0, p, rainfall);
 
 % 計算平衡點
 [xStar, lambda] = model_v_equillibrium(p); 
 
 % 繪製正共存時間模擬
-x0 = [2000; 10000; 2; 0.30];
-model_v_plot_time_response_saturation((0:6000)', x0, p, rainfall, xStar); 
+model_v_plot_time_response_saturation(t, X, p, xStar); 
 
 %%
 close all;

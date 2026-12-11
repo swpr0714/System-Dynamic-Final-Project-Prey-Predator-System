@@ -1,22 +1,5 @@
-function model_v_plot_time_response_saturation(time, x0, p, rainfall, xStar)
-%% 2. 求解四條非線性微分方程
-% 每日輸出一次；ode45 內部仍使用自適應步長。
-    options = odeset('RelTol',1e-8,'AbsTol',[1e-6 1e-6 1e-10 1e-10], ...
-        'NonNegative',1:4,'MaxStep',1);
-    [t,X] = ode45(@(t,x) model_v(t,x,p,rainfall), time', x0, options);
+function model_v_plot_time_response_saturation(t, X, p, xStar)
 
-    % 僅保留基本數值檢查；不修剪狀態，也不以額外機制改寫原模型。
-    if any(~isfinite(X),'all')
-        warning('數值解包含 NaN 或 Inf，請檢查參數與求解設定。');
-    end
-    if any(X(:,1:3) < -1e-8,'all')
-        warning('動物數量出現超過浮點容許誤差的負值。');
-    end
-    if any(X(:,4) < -1e-8 | X(:,4) > 1+1e-8)
-        warning('土壤濕度超出 [0,1]，請檢查降雨輸入。');
-    end
-
-%% 4. 繪製族群響應與捕食飽和曲線
     figTime = figure('Color','w','Position',[80 80 1200 780]);
     tl = tiledlayout(2,3,'TileSpacing','compact');
     labels = {'Surface earthworms $x_s$','Underground earthworms $x_u$', 'Earthworms $x_s$ + $x_u$' ...
