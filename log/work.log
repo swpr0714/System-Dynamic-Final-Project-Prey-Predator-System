@@ -45,3 +45,12 @@
 - 說明局部線性化、固定降雨與參數掃描的適用範圍；未修改 MATLAB 程式或執行新的模擬。
 - 詳細工作紀錄：`log/4_4_Model_V_Analysis_Plot_Recommendations.md`。
 
+# 2026-12-12｜新增五項分析與六張圖片
+
+- 新增五個 `model_v_plot_*.m` 函式，依序接入 `src/main.m`：線性／非線性比較、蚯蚓收支、上下移流量、地表占比、降雨步階與 Bode。
+- 初始擾動為平衡值的 1%、5%、10%；降雨實驗由平衡開始，第 100 日自 5 增至 5.25 mm/day。
+- Bode 將降雨與四個狀態相對化，頻率單位為 rad/day。已確認 Control System Toolbox 可用。
+- MATLAB R2025b 執行及核對成功（exit code 0）。收支誤差 5.68e-14、淨遷移誤差 0、濕度解析解誤差 5.20e-10、濕度 Bode 增益誤差 1.11e-16。
+- 已檢視 `image/5_1_*.png` 至 `image/5_6_*.png` 六張圖片。未新增 assert、CSV 或 MAT 匯出。
+- 詳細工作紀錄：`log/5_1_Model_V_Analysis_Plots.md`。
+

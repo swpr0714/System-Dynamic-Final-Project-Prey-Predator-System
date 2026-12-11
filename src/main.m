@@ -36,5 +36,15 @@ x0 = [2000; 10000; 2; 0.30]; solve_time = (0:6000);
 % 繪製相軌跡，另加入五組初值的完整四維模擬（向量場保留註解）
 [Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xStar);
 
+linearComparison = model_v_plot_linear_nonlinear(t, p, xStar);
+
+wormBalance = model_v_plot_earthworm_balance(t, X, p);
+
+migrationFlow = model_v_plot_migration_flow(t, X, p);
+
+surfaceFraction = model_v_plot_surface_fraction(t, X, p, xStar);
+
+rainfallAnalysis = model_v_plot_rainfall_response_bode(t, p, xStar);
+
 %%
 close all;
