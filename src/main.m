@@ -31,7 +31,10 @@ x0 = [2000; 10000; 2; 0.30]; solve_time = (0:6000);
 [xStar, lambda] = model_v_equillibrium(p); 
 
 % 繪製正共存時間模擬
-model_v_plot_time_response_saturation(t, X, p, xStar); 
+% model_v_plot_time_response_saturation(t, X, p, xStar); 
+
+% 繪製二維與三維相軌跡，標示初始點與共存平衡點
+model_v_plot_phase_portrait(X, xStar);
 
 %%
 close all;

@@ -15,3 +15,18 @@
 - 圖片位於 `image/3_1_Submission_Time_Response.png` 與 `image/3_2_Submission_Holling_Type_II.png`，已檢視。
 - 詳細工作紀錄：`log/3_1_Model_V_Submission.md`；執行紀錄：`asset/3_1_Submission_MATLAB_Run.log`。
 
+# 2026-12-12｜新增三維 Phase Portrait
+
+- 新增 `src/model_v_plot_phase_portrait.m`，使用既有 `X`、`xStar` 繪製 xs–xu–y 三維相軌跡，標示初始點及共存平衡點。
+- 在 `src/main.m` 加入 `model_v_plot_phase_portrait(X, xStar)` 呼叫。
+- MATLAB R2025b 執行完整主程式成功（exit code 0），6001 筆狀態全部為 finite。
+- 輸出並檢視 `image/3_4_Model_V_Phase_Portrait.png`。
+- 詳細工作紀錄：`log/4_1_Model_V_Phase_Portrait.md`；執行紀錄：`asset/4_1_Phase_Portrait_MATLAB_Run.log`。
+
+# 2026-12-12｜整合二維與三維 Phase Portrait
+
+- 修改 `src/model_v_plot_phase_portrait.m`，將 xu–y、xs–y 與 xu–xs–y 三個子圖排列於同一張圖片，保留初始點、平衡點及共用圖例。
+- 保持函式介面，更新 `main.m` 的繪圖註釋。
+- MATLAB R2025b 執行完整主程式成功（exit code 0），並已檢視合併圖片 `image/3_4_Model_V_Phase_Portrait.png`。
+- 詳細工作紀錄：`log/4_2_Model_V_Combined_Phase_Portraits.md`；執行紀錄：`asset/4_2_Combined_Phase_Portrait_MATLAB_Run.log`。
+
