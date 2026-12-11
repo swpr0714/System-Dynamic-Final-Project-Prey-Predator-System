@@ -1,0 +1,17 @@
+# 2026-12-11｜Model V MATLAB 建模與參數理由表
+
+- 完成四條 ODE、參數函式、解析 Jacobian 與基準模擬入口，程式位於 `src/`。
+- 建立 `markdown/2_1_Model_V_MATLAB_Parameters.md`，說明 13 個模型參數、固定降雨輸入、初值及數值理由；全數標示為未校準的示範設定。
+- MATLAB R2025b 已執行成功（exit code 0），輸出 `asset/` 下的 MAT、CSV 與執行紀錄，以及 `image/` 下的 PNG、FIG。
+- 遷移收支、解析平衡點、濕度解析解、Jacobian 差分比較、h=0 退化、非負性及濕度範圍檢查通過。
+- 基準共存點約 `(1666.666667, 3895.789668, 4.499651, 0.5)`，最大特徵值實部 `-0.0009003153/day`，數值解呈現衰減振盪。
+- 詳細工作紀錄：`log/2_1_Model_V_MATLAB_Setup.md`。
+
+# 2026-12-11｜Model V 精簡單檔提交版
+
+- 建立 `src/submission/model_v_submission.m`，以單一含中文註釋的 MATLAB 檔案整合參數、ODE、平衡點、Jacobian 與繪圖，不依賴其他 `.m` 檔。
+- 移除 assert、完整基準檢查及 CSV／MAT 輸出，僅保留 finite、負族群及濕度越界警告。
+- MATLAB R2025b 執行成功（exit code 0）；時間序列、平衡點與 Jacobian 均與原基準相同，最大差異為 0。
+- 圖片位於 `image/3_1_Submission_Time_Response.png` 與 `image/3_2_Submission_Holling_Type_II.png`，已檢視。
+- 詳細工作紀錄：`log/3_1_Model_V_Submission.md`；執行紀錄：`asset/3_1_Submission_MATLAB_Run.log`。
+
