@@ -54,3 +54,9 @@
 - 已檢視 `image/5_1_*.png` 至 `image/5_6_*.png` 六張圖片。未新增 assert、CSV 或 MAT 匯出。
 - 詳細工作紀錄：`log/5_1_Model_V_Analysis_Plots.md`。
 
+# 2026-12-13｜Model V 正共存交接報告
+
+- 新增 `markdown/6_1_Model_V_Positive_Coexistence_Handover.md`，涵蓋架構、平衡與穩定性推導、現行參數、正共存分析及十張結果圖。
+- 以 MATLAB 核對邊界與共存平衡、族群峰值、降雨步階後的新平衡及頻率響應。保留原始程式與圖檔。
+- 詳細工作紀錄與圖 1–3 重繪注意事項見 `log/6_1_Model_V_Handover.md`。
+
