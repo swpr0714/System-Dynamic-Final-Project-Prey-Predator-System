@@ -1,4 +1,4 @@
-function analysis = model_v_plot_rainfall_response_bode(t, p, xStar)
+function analysis = model_v_plot_rainfall_response_bode(t, p, xStar, imageDir)
     % 平衡點附近的降雨輸入模型：delta_x_dot = J*delta_x + B*delta_R。
     % Control System Toolbox：時間單位為日，Bode 頻率為 rad/day。
     t = t(:); elapsed = t-t(1);
@@ -51,21 +51,23 @@ function analysis = model_v_plot_rainfall_response_bode(t, p, xStar)
     ax = nexttile(tlBode);
     semilogx(ax,w,20*log10(max(squeeze(magnitude)',realmin)),'LineWidth',1.3);
     xlabel(ax,'Angular frequency (rad/day)'); ylabel(ax,'Magnitude (dB)'); grid(ax,'on');
+    xline(2*pi/365, 'Label', '\ \ 12 Months', 'LabelVerticalAlignment', 'bottom', 'Interpreter', 'latex')
+    xline(2*pi/91.25, 'Label', '\ \ 3 Months', 'LabelVerticalAlignment', 'bottom', 'Interpreter', 'latex')
     ax = nexttile(tlBode);
     hBode = semilogx(ax,w,squeeze(phase)','LineWidth',1.3);
     xlabel(ax,'Angular frequency (rad/day)'); ylabel(ax,'Phase (degree)'); grid(ax,'on');
+    xline(2*pi/365, 'Label', '\ \ 12 Months', 'LabelVerticalAlignment', 'bottom', 'Interpreter', 'latex')
+    xline(2*pi/91.25, 'Label', '\ \ 3 Months', 'LabelVerticalAlignment', 'bottom', 'Interpreter', 'latex')
     lgd = legend(ax,hBode,labels,'Interpreter','latex','Orientation','horizontal');
     lgd.Layout.Tile = 'south';
     title(tlBode,'Model V: relative rainfall to relative state frequency response', Interpreter="latex");
+    
 
     analysis.time = t; analysis.stepTime = stepTime; analysis.deltaR = deltaR;
     analysis.nonlinear = Xnonlinear; analysis.linear = Xlinear;
     analysis.sys = sys; analysis.relativeSys = relativeSys;
     analysis.frequency = w; analysis.magnitude = magnitude; analysis.phase = phase;
     analysis.maxErrorPercent = max(100*abs(Xnonlinear-Xlinear)./xStar',[],1);
-    projectRoot = fileparts(fileparts(mfilename('fullpath')));
-    imageDir = fullfile(projectRoot,'image');
-    if ~isfolder(imageDir), mkdir(imageDir); end
     exportgraphics(figRain,fullfile(imageDir,'5_5_Model_V_Rainfall_Response.png'),'Resolution',180);
     exportgraphics(figBode,fullfile(imageDir,'5_6_Model_V_Rainfall_Bode.png'),'Resolution',180);
 end

@@ -1,4 +1,4 @@
-function model_v_plot_time_response_saturation(t, X, p, xStar)
+function model_v_plot_time_response_saturation(t, X, p, xStar, imageDir)
 
     figTime = figure('Color','w','Position',[80 80 1200 780]);
     tl = tiledlayout(2,3,'TileSpacing','compact');
@@ -39,9 +39,6 @@ function model_v_plot_time_response_saturation(t, X, p, xStar)
     legend(Location='southeast')
     title('Holling Type II'); ylim([0 1.1*p.b/p.h]); grid on;
 
-    projectRoot = fileparts(fileparts(fileparts(mfilename('fullpath'))));
-    imageDir = fullfile(projectRoot,'image');
-    if ~isfolder(imageDir), mkdir(imageDir); end
     exportgraphics(figTime,fullfile(imageDir,'3_2_Submission_Time_Response.png'),'Resolution',180);
     exportgraphics(figSat,fullfile(imageDir,'3_3_Submission_Holling_Type_II.png'),'Resolution',180);
 

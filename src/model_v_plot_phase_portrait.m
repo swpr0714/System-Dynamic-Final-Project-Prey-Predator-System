@@ -1,4 +1,4 @@
-function [Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xStar)
+function [Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xStar, imageDir)
     % 新增五組初值：前三欄為平衡族群量的倍數，濕度固定由 mStar 開始。
     factors = [0.6 0.7 0.6; 1.4 1.3 0.7; 0.7 1.4 1.4; ...
                1.5 0.6 1.3; 1.1 1.1 1.7];
@@ -20,33 +20,7 @@ function [Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xSta
     sliceLabels = {'Fixed $x_u=x_u^*,\ m=m^*$', 'Fixed $x_s=x_s^*,\ m=m^*$'};
     for k = [2 1]
         ax = nexttile(tl);
-        hold(ax,'on'); % 向量場停用時，仍需疊加全部軌跡與起點
-        % % 四維系統沒有唯一的二維向量場；將未顯示狀態固定於平衡值。
-        % [u,v] = meshgrid(linspace(limits(1,k),limits(2,k),17), ...
-        %                  linspace(limits(1,3),limits(2,3),15));
-        % du = zeros(size(u)); dv = du;
-        % for j = 1:numel(u)
-        %     state = xStar; state(k) = u(j); state(3) = v(j);
-        %     dx = model_v(t(1),state,p,rainfall);
-        %     du(j) = dx(k); dv(j) = dx(3);
-        % end
-        % % 依座標範圍正規化箭頭長度：只表示方向，避免族群尺度差遮蔽箭頭。
-        % spanU = diff(limits(:,k)); spanV = diff(limits(:,3));
-        % lengthUV = max(hypot(du/spanU,dv/spanV),eps);
-        % arrowU = 0.04*du./lengthUV; arrowV = 0.04*dv./lengthUV;
-        % quiver(ax,u,v,arrowU,arrowV,0,'ShowArrowHead','off', ...
-        %     'Color',[0.7 0.7 0.7],'LineWidth',0.7);
-        % hold(ax,'on');
-        % 箭頭頭部也依兩軸範圍縮放，避免蚯蚓數／鳥數尺度差造成變形。
-        % tipU = u+arrowU; tipV = v+arrowV;
-        % sideU = 0.18*spanU/spanV*arrowV;
-        % sideV = 0.18*spanV/spanU*arrowU;
-        % headsU = [tipU(:)-0.3*arrowU(:)+sideU(:), tipU(:), ...
-        %           tipU(:)-0.3*arrowU(:)-sideU(:), nan(numel(u),1)];
-        % headsV = [tipV(:)-0.3*arrowV(:)-sideV(:), tipV(:), ...
-        %           tipV(:)-0.3*arrowV(:)+sideV(:), nan(numel(v),1)];
-        % plot(ax,reshape(headsU',[],1),reshape(headsV',[],1), ...
-        %     'Color',[0.7 0.7 0.7],'LineWidth',0.7);
+        hold(ax,'on');
         for j = 1:5
             plot(ax,Xextra{j}(:,k),Xextra{j}(:,3),'r--','LineWidth',1.1);
         end
@@ -57,7 +31,6 @@ function [Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xSta
         xlabel(ax,labels{k},'Interpreter','latex');
         ylabel(ax,labels{3},'Interpreter','latex');
         title(ax,'2D Phase Portrait'); grid(ax,'on');
-        % subtitle(ax,sliceLabels{k},'Interpreter','latex'); % 僅顯示向量場時使用
         xlim(ax,limits(:,k)'); ylim(ax,limits(:,3)');
     end
 
@@ -84,8 +57,5 @@ function [Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xSta
     lgd.Layout.Tile = 'south';
     title(tl,'Model V: Phase Portraits');
 
-    projectRoot = fileparts(fileparts(mfilename('fullpath')));
-    imageDir = fullfile(projectRoot,'image');
-    if ~isfolder(imageDir), mkdir(imageDir); end
     exportgraphics(figPhase,fullfile(imageDir,'3_4_Model_V_Phase_Portrait.png'),'Resolution',180);
 end

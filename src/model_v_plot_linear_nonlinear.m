@@ -1,4 +1,4 @@
-function comparison = model_v_plot_linear_nonlinear(t, p, xStar)
+function comparison = model_v_plot_linear_nonlinear(t, p, xStar, imageDir)
     % 固定降雨下，比較平衡點附近 1%、5%、10% 的線性與非線性響應。
     % 擾動方向一致：xs、y、m 增加，xu 減少；各狀態按自身平衡值縮放。
     levels = [0.01 0.05 0.10]; direction = [1; -1; 1; 1];
@@ -42,8 +42,5 @@ function comparison = model_v_plot_linear_nonlinear(t, p, xStar)
     lgd = legend(ax,[hNonlinear hLinear],{'Nonlinear','Linearized'},'Orientation','horizontal');
     lgd.Layout.Tile = 'south';
     title(tl,'Model V: nonlinear response versus local linearization', Interpreter="latex");
-    projectRoot = fileparts(fileparts(mfilename('fullpath')));
-    imageDir = fullfile(projectRoot,'image');
-    if ~isfolder(imageDir), mkdir(imageDir); end
     exportgraphics(figCompare,fullfile(imageDir,'5_1_Model_V_Linear_Nonlinear.png'),'Resolution',180);
 end

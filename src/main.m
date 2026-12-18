@@ -4,9 +4,28 @@ set(groot, 'defaultTextInterpreter', 'latex', 'defaultAxesTickLabelInterpreter',
 set(groot, 'defaultAxesFontSize', 12, 'defaultTextFontSize', 12, 'defaultLegendFontSize', 11)
 set(groot, 'defaultAxesToolbarVisible', 'off');
 
+CASE = 'stable';
+% CASE = 'limitCycle';
+
+if strcmp(CASE, 'stable')
+    OUTPUT_DIR = "..\image\stable";
+else
+    OUTPUT_DIR = "..\image\limit_cycle";
+end
+
+projectRoot = pwd;
+imageDir = fullfile(projectRoot,OUTPUT_DIR);
+if ~isfolder(imageDir), mkdir(imageDir); end
+
 %% 1. 正共存參數
 p.alpha = 0.02;       % 地下蚯蚓自然成長率（日^-1）
-p.K = 20000;          % 地表與地下共用的總承載量（蚯蚓數）
+
+if strcmp(CASE, 'stable')
+    p.K = 20000;      % 地表與地下共用的總承載量（蚯蚓數）
+else
+    p.K = 36000;      % 地表與地下共用的總承載量（蚯蚓數）
+end
+
 p.alpha0 = 0.02;      % 基礎上移率（日^-1）
 p.K_alpha = 0.16;     % 濕度對上移率的影響係數（日^-1）
 p.beta = 0.40;        % 基礎下移率（日^-1）
@@ -28,23 +47,26 @@ x0 = [2000; 10000; 2; 0.30]; solve_time = (0:6000);
 [t, X] = model_v_solve_ODE(solve_time, x0, p, rainfall);
 
 % 計算平衡點
-[xStar, lambda] = model_v_equillibrium(p); 
-
+[xStar, lambda] = model_v_equillibrium(p, imageDir); 
+%%
 % 繪製正共存時間模擬
-% model_v_plot_time_response_saturation(t, X, p, xStar); 
+model_v_plot_time_response_saturation(t, X, p, xStar, imageDir); 
 
 % 繪製相軌跡，另加入五組初值的完整四維模擬（向量場保留註解）
-[Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xStar);
+[Xextra, x0extra] = model_v_plot_phase_portrait(t, X, p, rainfall, xStar, imageDir);
 
-linearComparison = model_v_plot_linear_nonlinear(t, p, xStar);
+linearComparison = model_v_plot_linear_nonlinear(t, p, xStar, imageDir);
 
-wormBalance = model_v_plot_earthworm_balance(t, X, p);
+wormBalance = model_v_plot_earthworm_balance(t, X, p, imageDir);
 
-migrationFlow = model_v_plot_migration_flow(t, X, p);
+migrationFlow = model_v_plot_migration_flow(t, X, p, imageDir);
 
-surfaceFraction = model_v_plot_surface_fraction(t, X, p, xStar);
+surfaceFraction = model_v_plot_surface_fraction(t, X, p, xStar, imageDir);
+%%
+rainfallAnalysis = model_v_plot_rainfall_response_bode(t, p, xStar, imageDir);
 
-rainfallAnalysis = model_v_plot_rainfall_response_bode(t, p, xStar);
+%% 固定降雨與其餘參數，只改變總承載量 K
+bifurcation = model_v_plot_transcritical_bifurcation(p, imageDir);
 
 %%
 close all;
