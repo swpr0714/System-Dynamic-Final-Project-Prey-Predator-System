@@ -19,7 +19,7 @@ for state = 1:3
     
     % 標記 Hopf 分岔臨界點
     p4 = plot(KH, starH(state), 'kd', 'MarkerSize', 8, 'MarkerFaceColor', 'y');
-    xline(KH, 'k:', '$K_H$')
+    xline(KH, 'k:', '$K_H$', 'interpreter', 'latex')
     
     xlabel('Carrying capacity K')
     ylabel(labelsState{state})
