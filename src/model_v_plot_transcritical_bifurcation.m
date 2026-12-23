@@ -79,7 +79,7 @@ function result = model_v_plot_transcritical_bifurcation(p, imageDir)
         h(2*j) = plot(K,unstable,'--','Color',colors(j,:),'LineWidth',2);
     end
     plot(Kcrit,0,'ko','MarkerFaceColor','w','LineWidth',1.6,'MarkerSize',8);
-    text(Kcrit,-0.2,'$K_{\rm crit}$','Interpreter','latex','FontSize',18,'HorizontalAlignment','left');
+    text(Kcrit,-0.2,'Transcritical Bifurcation','Interpreter','latex','FontSize',18,'HorizontalAlignment','left');
     xlim(K([1 end])); 
     ylim([-2.5,2]);
     ylabel(labels,'Interpreter','latex');
